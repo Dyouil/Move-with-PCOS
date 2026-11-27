@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCOSsible — Exercise Guidance for PCOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--main:#C8283C;--maindark:#9E1B2D;--bg:#FFF0F3;--card:#FFFAFB;--ink:#3A2327;--soft:#7A5A60;--bd:#F5CFD7;--rose:#D63A4E;--lav:#F4A6B8;--sel:#FFDCE4;--warn:#FFE9E3;--info:#FDE4EA}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--main:#D9475C;--maindark:#FFB3C1;--bg:#2A1519;--card:#371D22;--ink:#FBEAED;--soft:#D9B5BC;--bd:#55313A;--rose:#E8667A;--lav:#F4A6B8;--sel:#4A2830;--warn:#4A2B2B;--info:#43262E}}
+:root[data-theme="dark"]{--main:#D9475C;--maindark:#FFB3C1;--bg:#2A1519;--card:#371D22;--ink:#FBEAED;--soft:#D9B5BC;--bd:#55313A;--rose:#E8667A;--lav:#F4A6B8;--sel:#4A2830;--warn:#4A2B2B;--info:#43262E}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:600;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:22px;margin-bottom:16px}
+p,li{line-height:1.6;color:var(--soft);font-size:14.5px}
+h2{font-size:19px;margin-bottom:12px;color:var(--maindark)}h3{font-size:15.5px;margin:16px 0 8px}
+input[type=text],textarea{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:8px;font-size:15px;margin-bottom:12px;background:var(--bg);color:var(--ink);font-family:inherit}
+.btn{background:var(--main);color:#fff;border:none;border-radius:8px;padding:12px 22px;font:600 15px 'Lora',serif;cursor:pointer;width:100%}
+.ghost{background:none;border:1.5px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink);font-size:14px}
+nav{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto}
+nav button{background:var(--card);border:1.5px solid var(--bd);border-radius:8px;padding:9px 14px;font:600 14px 'Lora',serif;cursor:pointer;color:var(--soft);white-space:nowrap}
+nav button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:14px}
+.top button{background:none;border:none;text-decoration:underline;color:var(--soft);cursor:pointer}
+.q{font:600 15px 'Lora',serif;margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px;background:var(--bg);user-select:none}
+.opt.on{border-color:var(--main);background:var(--sel);font-weight:600}
+.note{border-left:3px solid var(--lav);background:var(--info);padding:12px 16px;border-radius:6px;font-size:14px;color:var(--soft);margin:12px 0;line-height:1.55}
+.note.warn{border-color:var(--rose);background:var(--warn)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:12px;color:var(--soft)}
+.day{padding:9px 0;border-radius:8px;cursor:pointer;font-size:14px;border:1.5px solid transparent}
+.day.has{border-color:var(--lav)}.day.per{background:var(--rose);color:#fff}.day.sel{border-color:var(--main);font-weight:700}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.row:last-child{border:none}.row .d{width:42px;font:600 14px 'Lora',serif;color:var(--maindark)}
+.row .t{font-weight:600;font-size:14.5px}.row .x{font-size:13.5px;color:var(--soft);line-height:1.5}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;margin-left:6px;color:#fff;background:var(--rose)}.tag.cardio{background:#F7B6C4;color:#6B1423}.tag.rest{background:#E9D3D8;color:#6B1423}
+details{border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font:600 15px 'Lora',serif}
+.vis{border:1.5px dashed var(--bd);border-radius:8px;padding:22px;text-align:center;font-size:13px;color:var(--soft);margin:10px 0}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--main)}
+.fig svg{width:100%;max-width:520px;height:auto;display:block;margin:10px 0}.fig .b,.fig .bf{stroke:var(--maindark);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.fig .bf{opacity:.35}.fig .h{fill:var(--card);stroke:var(--maindark);stroke-width:3}.fig .p{stroke:var(--soft);fill:none;stroke-width:2;stroke-linecap:round}.fig .fl{stroke:var(--bd);stroke-width:2}.fig .ar{stroke:var(--main);fill:var(--main);stroke-width:2}.fig text{fill:var(--soft);font-size:8px;font-family:system-ui,sans-serif}
+.ref{font-size:12.5px;line-height:1.5;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login">
+  <h1 style="color:var(--maindark);margin-bottom:8px">PCOSsible</h1>
+  <p>Symptom-responsive exercise guidance for women with PCOS. Instead of one program for everyone, it adapts the type, duration, intensity and frequency of exercise to how you feel, your abilities, your goals and what gets in the way, so you can keep moving rather than stop.</p>
+  <noscript><div class="card"><p><b>This app needs JavaScript.</b> Open the file in Chrome, Edge, Safari or Firefox, not in an email or file preview.</p></div></noscript>
+  <div class="card">
+    <input type="text" id="uname" placeholder="Enter a name to continue">
+    <button class="btn" id="go">Continue</button>
+    <p style="font-size:12px;margin:10px 0 0">Demo: data is saved in this browser only, under the name you enter.</p>
+    <p id="loginErr" style="color:var(--maindark);font-size:13px;margin:10px 0 0"></p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top"><span>Signed in as <b id="who"></b></span><button id="out">Switch user</button></div>
+  <nav id="nav">
+    <button data-t="goals" class="on">Goals</button><button data-t="log">Log</button><button data-t="learn">Learn</button><button data-t="plan">Plan</button><button data-t="how">How to</button>
+  </nav>
+
+  <!-- GOALS -->
+  <section id="t-goals" class="tab">
+    <div class="card">
+      <h2>Your goals</h2>
+      <div class="q" style="margin-top:0">What would you like to work towards? (pick any)</div><div class="chips" id="c-goals"></div>
+      <div id="goalDesc"></div>
+      <div class="chips" style="margin-top:10px" id="c-optin"></div>
+      <div class="q">Strength focus this week</div><div class="chips" id="c-focus"></div>
+      <div class="q">Experience level</div><div class="chips" id="c-level"></div>
+      <div class="q">How is your energy this week?</div><div class="chips" id="c-fatigue"></div>
+      <div class="q">Cardio you enjoy</div><div class="chips" id="c-pref"></div>
+      <div class="q">Days available per week</div><div class="chips" id="c-days"></div>
+      <div class="q">Time per session (minutes)</div><div class="chips" id="c-mins"></div>
+      <button class="btn" style="margin-top:22px" id="saveGoals">Save goals</button>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section id="t-log" class="tab hidden">
+    <div class="card">
+      <h2>Calendar</h2>
+      <div class="calhead"><button class="ghost" id="prev">‹</button><b id="calTitle"></b><button class="ghost" id="next">›</button></div>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="card">
+      <h2 id="entryTitle">Entry</h2>
+      <div class="chips" id="c-period"></div>
+      <div class="q">Symptoms</div><div class="chips" id="c-sym"></div>
+      <div class="q">Behavioural changes</div><div class="chips" id="c-beh"></div>
+      <div class="q">What's stopping me today?</div><div class="chips" id="c-bar"></div>
+      <div id="barMsg"></div>
+      <div class="q">How are you feeling? (optional)</div>
+      <textarea id="noteBox" rows="3" placeholder="Write anything you like"></textarea>
+      <button class="btn" id="saveEntry">Save entry</button>
+      <p style="font-size:12.5px;margin:12px 0 0">If low mood, stress or pain are persistent, consider talking to a GP, physiotherapist or other health professional.</p>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="t-learn" class="tab hidden">
+    <div class="card">
+      <h2>What this app is, and isn't</h2>
+      <p>PCOSsible helps you adapt the type, duration, intensity and frequency of exercise to how you feel that day, your physical abilities, your goals and any barriers. It aims to help you modify exercise so you can keep participating, rather than telling you to stop whenever a symptom appears.</p>
+      <div class="note warn"><b>Limitation:</b> the evidence supports individualising exercise and addressing participation barriers, but it does not establish a validated PCOS-specific algorithm that prescribes a particular workout for each symptom. This app is an evidence-informed way to turn those principles into practical choices. It is not a proven treatment algorithm.</div>
+    </div>
+    <div class="card">
+      <h2>The key recommendation</h2>
+      <p>Adults are encouraged to do 150–300 minutes a week of moderate-intensity aerobic activity (or 75–150 minutes of vigorous activity), plus muscle-strengthening exercise on at least two non-consecutive days a week (Teede et al., 2023).</p>
+      <h3>Why exercise matters in PCOS</h3>
+      <ul>
+        <li>Lifestyle intervention, including exercise, is recommended to improve metabolic health, including central adiposity and lipid profile.</li>
+        <li>Healthy lifestyle behaviours support general health, quality of life, body composition and weight management.</li>
+        <li>Benefits can occur without weight loss.</li>
+        <li>There is no clear evidence that one type or intensity of exercise is consistently better, so activity should be sustainable and based on your preferences and goals.</li>
+      </ul>
+      <p style="font-size:12.5px">Source: Teede et al. (2023); Sabag et al. (2024).</p>
+    </div>
+    <div class="card">
+      <h2>What the research shows</h2>
+      <h3>Fitness and cardiovascular health</h3>
+      <p>Exercise can improve metabolic health, including insulin sensitivity and cardiorespiratory fitness. A systematic review and meta-analysis found improved cardiorespiratory fitness and reduced waist circumference compared with non-exercising controls (Breyley-Smith et al., 2022), and a 2025 meta-analysis also found improved peak oxygen uptake (Wang et al., 2025).</p>
+      <h3>Quality of life</h3>
+      <p>Wang et al. (2025) also assessed quality of life alongside metabolic and cardiopulmonary outcomes, and found exercise was associated with improvements in all three areas.</p>
+      <h3>Body composition and metabolic markers</h3>
+      <p>A 2025 meta-analysis found that 12–24 weeks of aerobic exercise helped reduce BMI, waist circumference, insulin levels, total cholesterol and LDL cholesterol in women of reproductive age with PCOS. Resistance exercise helped reduce body fat percentage and improve lean body mass (Cavalcante et al., 2025). These are possible benefits, not requirements: weight is only one marker of health, and benefits can occur without weight loss (Teede et al., 2023).</p>
+      <h3>What about intensity?</h3>
+      <p>A meta-analysis by Patten et al. (2020) suggested vigorous-intensity exercise may have the greatest effect on cardiorespiratory fitness, body composition and insulin resistance, and proposed at least 120 minutes of vigorous exercise a week for favourable outcomes. They also found resistance training appears to have some health benefits, and called for longer, higher-quality studies before firm exercise prescriptions can be made.</p>
+      <p>The 2023 international guideline takes a more cautious view: it found a lack of evidence that any one type or intensity is better than another, and recommends sustainable activity based on individual preferences (Teede et al., 2023; Sabag et al., 2024). That is why this app lets you choose how you move.</p>
+    </div>
+    <div class="card">
+      <h2>Why this app is built around barriers</h2>
+      <p>Women with PCOS were more likely than women without PCOS to report time constraints, exhaustion and low confidence in maintaining physical activity (Thomson et al., 2016). A qualitative study listed time, lack of education, work pressure, family duties, lack of support, climate, exhaustion and tiredness as barriers, and many participants reported depression and anxiety. Limited knowledge about the role of exercise in PCOS was itself a barrier, while social support and health concerns helped (Umamaheswar &amp; Bhatbolan, 2025).</p>
+      <p>The international guideline recommends discussing body image, fear of injury, fear of failure, mental health, physical limitations and personal safety when supporting physical activity, and being aware of weight stigma (Teede et al., 2023). That's why this app is weight-inclusive and includes "What's stopping me today?".</p>
+    </div>
+    <div class="card">
+      <h2>References</h2>
+      <p class="ref">Breyley-Smith, A., Mousa, A., Teede, H. J., Johnson, N. A., &amp; Sabag, A. (2022). The effect of exercise on cardiometabolic risk factors in women with polycystic ovary syndrome: A systematic review and meta-analysis. <i>International Journal of Environmental Research and Public Health, 19</i>(3). https://doi.org/10.3390/ijerph19031386</p>
+      <p class="ref">Cavalcante, D. C. B., Scandolara, T. B., Kogure, G. S., Rodrigues, C., Verruma, C. G., de Moraes, M. O., Dos Reis, R. M., Cavalcante, M. B., &amp; Furtado, C. L. M. (2025). Effects of physical activity in women with polycystic ovary syndrome: A systematic review and meta-analysis. <i>Rev Bras Ginecol Obstet, 47</i>. https://doi.org/10.61622/rbgo/2025rbgo56</p>
+      <p class="ref">Patten, R. K., Boyle, R. A., Moholdt, T., Kiel, I., Hopkins, W. G., Harrison, C. L., &amp; Stepto, N. K. (2020). Exercise interventions in polycystic ovary syndrome: A systematic review and meta-analysis. <i>Frontiers in Physiology, 11</i>, 606. https://doi.org/10.3389/fphys.2020.00606</p>
+      <p class="ref">Sabag, A., Patten, R. K., Moreno-Asso, A., Colombo, G. E., Dafauce Bouzo, X., Moran, L. J., Harrison, C., Kazemi, M., Mousa, A., Tay, C. T., Hirschberg, A. L., Redman, L. M., &amp; Teede, H. J. (2024). Exercise in the management of polycystic ovary syndrome: A position statement from Exercise and Sports Science Australia. <i>Journal of Science and Medicine in Sport, 27</i>(10), 668–677. https://doi.org/10.1016/j.jsams.2024.05.015</p>
+      <p class="ref">Teede, H. J., Tay, C. T., Laven, J. J. E., Dokras, A., Moran, L. J., Piltonen, T. T., Costello, M. F., Boivin, J., Redman, L. M., Boyle, J. A., Norman, R. J., Mousa, A., &amp; Joham, A. E. (2023). Recommendations from the 2023 international evidence-based guideline for the assessment and management of polycystic ovary syndrome. <i>J Clin Endocrinol Metab, 108</i>(10), 2447–2469. https://doi.org/10.1210/clinem/dgad463</p>
+      <p class="ref">Thomson, R. L., Buckley, J. D., &amp; Brinkworth, G. D. (2016). Perceived exercise barriers are reduced and benefits are improved with lifestyle modification in overweight and obese women with polycystic ovary syndrome: A randomised controlled trial. <i>BMC Women's Health, 16</i>(1), 14.</p>
+      <p class="ref">Umamaheswar, M., &amp; Bhatbolan, S. S. (2025). Barriers and facilitators to exercise participation in women with polycystic ovary syndrome: A qualitative study. <i>BMJ Public Health, 3</i>(1), e000707. https://doi.org/10.1136/bmjph-2023-000707</p>
+      <p class="ref">Wang, L., Liu, K., Wang, G., &amp; Yang, L. (2025). Effects of exercise interventions on women with polycystic ovary syndrome: A systematic review and meta-analysis. <i>Nursing &amp; Health Sciences, 27</i>(3), e70209. https://doi.org/10.1111/nhs.70209</p>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="t-plan" class="tab hidden">
+    <div class="card">
+      <h2>Choose what you feel like doing today</h2>
+      <div class="chips" id="c-today"></div>
+      <div id="todayOut"></div>
+    </div>
+    <div id="planOut"></div>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="t-how" class="tab hidden"><div id="howOut"></div></section>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let DB={},U=null;
+try{DB=JSON.parse(localStorage.getItem('mw3')||'{}')}catch(e){DB={}}
+function save(){try{localStorage.setItem('mw3',JSON.stringify(DB))}catch(e){}}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// chip group: opts = [value,label]; sel = array that holds chosen values
+function chips(id,opts,sel,multi,cb){
+  const el=$(id);el.innerHTML='';
+  opts.forEach(([v,t])=>{
+    const d=document.createElement('div');d.className='opt'+(sel.includes(v)?' on':'');d.textContent=t;
+    d.onclick=()=>{
+      const i=sel.indexOf(v);
+      if(multi){i<0?sel.push(v):sel.splice(i,1)}else{const was=i>=0;sel.length=0;if(!was)sel.push(v)}
+      chips(id,opts,sel,multi,cb);if(cb)cb();
+    };
+    el.appendChild(d);
+  });
+}
+
+// ---------- login ----------
+function doLogin(){
+  $('loginErr').textContent='';
+  const n=$('uname').value.trim().toLowerCase();
+  if(!n){$('loginErr').textContent='Type a name first, then press Continue.';return}
+  if(!DB[n])DB[n]={};
+  U=DB[n];
+  U.goals=U.goals||{goals:[],optin:[],focus:[],level:[],fatigue:[],pref:[],days:[],mins:[]};
+  U.log=U.log||{};U.done=U.done||{};save();
+  $('who').textContent=n;$('login').classList.add('hidden');$('app').classList.remove('hidden');
+  initGoals();initLog();initPlan();renderHow();
+}
+$('go').onclick=()=>{try{doLogin()}catch(e){$('loginErr').textContent='Sorry, something went wrong ('+e.message+'). Please tell the person who sent you this app which browser and device you are using.'}};
+$('uname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+$('out').onclick=()=>{U=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('uname').value=''};
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('nav').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.add('hidden'));$('t-'+b.dataset.t).classList.remove('hidden');
+  if(b.dataset.t==='plan')renderPlan();
+});
+
+// ---------- GOALS ----------
+const GD={move:'Move more, sit less — any activity counts; no intensity needed.',target:'Build toward the weekly target — 150–300 min of aerobic activity plus strength on 2 non-consecutive days.',strength:'Build strength — strength can improve relatively quickly, even if you are new to exercise.',fitness:'Improve fitness and endurance — a heart-and-lungs goal, separate from weight.',consistency:'Consistency over intensity — aim to show up regularly, not to go hard.',weight:'Weight/body composition support — optional. Health benefits of exercise do not depend on weight loss. Consider working with a dietitian, and remember weight is only one marker of health.'};
+function initGoals(){
+  const g=U.goals;
+  const base=[['move','Move more, sit less'],['target','Weekly aerobic + strength target'],['strength','Build strength'],['fitness','Improve fitness'],['consistency','Consistency over intensity']];
+  const draw=()=>{
+    const opts=g.optin.includes('y')?base.concat([['weight','Weight/body composition support']]):base;
+    if(!g.optin.includes('y'))g.goals=g.goals.filter(x=>x!=='weight');
+    chips('c-goals',opts,g.goals,true,desc);desc();
+  };
+  const desc=()=>{$('goalDesc').innerHTML=g.goals.map(x=>`<div class="note${x==='weight'?' warn':''}">${GD[x]}</div>`).join('')};
+  chips('c-optin',[['y','Show optional body-composition goal']],g.optin,true,draw);draw();
+  chips('c-focus',[['lower','Lower body'],['upper','Upper body'],['core','Core'],['full','Full body']],g.focus,false);
+  chips('c-level',[['beginner','Beginner'],['intermediate','Intermediate'],['experienced','Experienced']],g.level,false);
+  chips('c-fatigue',[['n','Feeling okay'],['y','Feeling fatigued — keep it gentle']],g.fatigue,false);
+  chips('c-pref',[['walk','Walking'],['cycle','Cycling'],['swim','Swimming'],['jog','Jogging'],['dance','Dancing'],['group','Group fitness']],g.pref,false);
+  chips('c-days',[['2','2'],['3','3'],['4','4'],['5','5'],['6','6']],g.days,false);
+  chips('c-mins',[['10','10'],['20','20'],['30','30'],['45','45']],g.mins,false);
+}
+$('saveGoals').onclick=()=>{save();renderPlan();$('saveGoals').textContent='Saved ✓ — see your Plan tab';setTimeout(()=>$('saveGoals').textContent='Save goals',2200)};
+
+// ---------- LOG ----------
+let cur=new Date();cur.setDate(1);let sel=iso(new Date());let E;
+const SYM=['Menstrual irregularity','Stomach pain','Back pain','Acne','Continuous bleeding','Weight gain','Hair growth','White discharge','No bleeding'].map(x=>[x,x]);
+const BEH=['Sleep','Mood swing','Frustration','Irritability','Tensed','Angry','Stress','Depressed'].map(x=>[x,x]);
+const BAR=[['fatigue','😴 Low energy/fatigue'],['mood','😔 Low motivation or mood'],['body','🪞 Body image/self-consciousness'],['anxiety','😟 Anxiety or fear of injury'],['menstrual','🩸 Menstrual symptoms'],['pain','🦵 Physical limitations/pain'],['time','⏰ Time/work commitments'],['unsure','❓ Not sure what exercise is right for me']];
+const BM={fatigue:'Low energy is a valid reason to scale down. A 5–10 minute walk or gentle mobility still counts — something is better than none.',mood:'Start tiny: 5 minutes of whatever feels most enjoyable. Motivation often follows starting.',body:'Exercise is for health, fitness and wellbeing — not appearance. Home workouts and comfortable clothes are completely fine.',anxiety:'Fear of injury is common. Begin with low-load options like walking, sit-to-stands and bands, and progress gradually.',menstrual:'Gentle movement such as walking or mobility may feel good; rest is okay too. Go with how you feel.',pain:'Choose low-impact options and avoid movements that aggravate pain. If pain persists, see a physiotherapist.',time:'Ten minutes counts. Short bouts spread through the day add up.',unsure:'You don\'t need the "perfect" exercise. Try "Choose what you feel like doing today" in the Plan tab.'};
+function initLog(){renderCal();loadEntry()}
+function renderCal(){
+  const y=cur.getFullYear(),m=cur.getMonth();
+  $('calTitle').textContent=cur.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  let h=['M','T','W','T','F','S','S'].map(x=>`<div class="dow">${x}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),e=U.log[k];
+    h+=`<div class="day${k===sel?' sel':''}${e&&e.period?' per':e?' has':''}" data-k="${k}">${d}</div>`}
+  $('cal').innerHTML=h;
+  $('cal').querySelectorAll('.day').forEach(c=>c.onclick=()=>{sel=c.dataset.k;renderCal();loadEntry()});
+}
+$('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);renderCal()};
+$('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);renderCal()};
+function loadEntry(){
+  const s=U.log[sel]||{};
+  E={period:s.period?['y']:[],sym:[...(s.sym||[])],beh:[...(s.beh||[])],barrier:s.barrier?[s.barrier]:[]};
+  $('entryTitle').textContent='Entry for '+new Date(sel+'T00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+  $('noteBox').value=s.note||'';
+  chips('c-period',[['y','🩸 Period today']],E.period,true);
+  chips('c-sym',SYM,E.sym,true);chips('c-beh',BEH,E.beh,true);
+  chips('c-bar',BAR,E.barrier,false,showBar);showBar();
+}
+function showBar(){const b=E.barrier[0];$('barMsg').innerHTML=b?`<div class="note">${BM[b]}</div>`:''}
+$('saveEntry').onclick=()=>{
+  const e={period:E.period.includes('y'),sym:E.sym,beh:E.beh,barrier:E.barrier[0]||'',note:$('noteBox').value.trim()};
+  if(!e.period&&!e.sym.length&&!e.beh.length&&!e.barrier&&!e.note)delete U.log[sel];else U.log[sel]=e;
+  save();renderCal();renderPlan();
+  const w=new Date();w.setDate(w.getDate()-2);
+  $('saveEntry').textContent=(sel>=iso(w)&&sel<=iso(new Date()))?'Saved ✓ — your plan has updated':'Saved ✓ (the plan uses your last 3 days of entries)';
+  setTimeout(()=>$('saveEntry').textContent='Save entry',2500);
+};
+
+// ---------- PLAN ----------
+const TODAY={walk:'Walk 10–30 minutes at a pace where you can talk but not sing.',strength:'A short strength circuit — see How to: sit-to-stands, glute bridges, rows. 2 sets of 8–12.',cardio:'20–30 minutes of the cardio you enjoy at a moderate effort.',pilates:'15–20 minutes of Pilates or a gentle mobility flow, low impact.',fun:'Dance, a class, a game — anything you enjoy. Fun counts.',ten:'Ten minutes is enough: a brisk walk, or one round of 3 strength exercises.'};
+const TSEL=[];
+function initPlan(){chips('c-today',[['walk','🚶 Walk'],['strength','🏋️ Strength'],['cardio','🚴 Cardio'],['pilates','🧘 Pilates / mobility'],['fun','💃 Something fun'],['ten','⏱️ I only have 10 minutes']],TSEL,false,()=>{$('todayOut').innerHTML=TSEL[0]?`<div class="note">${TODAY[TSEL[0]]}</div>`:''})}
+function weekKey(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
+function fd(k){return new Date(k+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})}
+function renderPlan(){
+  try{buildPlanView()}catch(e){$('planOut').innerHTML='<div class="card"><p>Sorry, the plan could not be built ('+e.message+'). Try saving your Goals again.</p></div>'}
+}
+function buildPlanView(){
+  const g=U.goals,el=$('planOut');
+  const starter=!g.level.length||!g.days.length;
+  const days=+(g.days[0]||3),mins=+(g.mins[0]||30),lvl=g.level[0]||'beginner',foc=g.focus[0]||'full';
+  let pref=g.pref[0]||'walk';
+  // Only the last 3 days count, and the LATEST entry counts most:
+  // symptom in latest entry = full effect; only in earlier entries = half effect (easing)
+  const today=iso(new Date()),lo=new Date();lo.setDate(lo.getDate()-2);
+  const recent=Object.keys(U.log).filter(k=>k>=iso(lo)&&k<=today).sort().map(k=>Object.assign({d:k},U.log[k]));
+  const latest=recent[recent.length-1];
+  const hit=f=>recent.filter(f);
+  const str=f=>latest?(f(latest)?1:(hit(f).length?0.5:0)):0;
+  const when=a=>' ('+[...new Set(a.map(r=>fd(r.d)))].slice(0,3).join(', ')+')';
+  const easing=(label,a)=>label+' logged'+when(a)+', but not in your latest entry ('+fd(latest.d)+'): easing back towards your normal plan.';
+  const R=[];let fac=1,low=false,cap=false,fallback=false,lowLoad=false;
+  const mult=(f,sv)=>{fac*=1-(1-f)*sv};
+
+  // 1. Fatigue / poor sleep
+  const fatF=r=>r.barrier==='fatigue'||r.beh.includes('Sleep'),sF=str(fatF);
+  if(g.fatigue.includes('y')){mult(0.6,1);low=true;R.push('You marked this week as fatigued (Goals tab): sessions shortened and kept at an easy effort.')}
+  else if(sF){mult(0.6,sF);if(sF===1){low=true;R.push('Low energy or poor sleep logged'+when(hit(fatF))+': sessions shortened and kept at an easy effort.')}else R.push(easing('Low energy or poor sleep',hit(fatF)))}
+  // 2. Period / menstrual symptoms
+  const menF=r=>r.period||r.barrier==='menstrual'||r.sym.includes('Continuous bleeding'),sM=str(menF);
+  if(sM){mult(0.75,sM);if(sM===1){low=true;R.push('Period or menstrual symptoms logged'+when(hit(menF))+': slightly shorter, lighter sessions.')}else R.push(easing('Period or menstrual symptoms',hit(menF)))}
+  if(hit(r=>r.sym.includes('Continuous bleeding')).length)R.push('Continuous bleeding was logged. Consider checking in with a GP or health professional, and keep to gentle movement for now.');
+  // 3. Pain: duration eases gradually, exercise swaps apply while it is in the latest entry
+  const bF=r=>r.sym.includes('Back pain'),tF=r=>r.sym.includes('Stomach pain'),pF=r=>r.barrier==='pain';
+  const sB=str(bF),sT=str(tF),sP=str(pF),sAny=Math.max(sB,sT,sP);
+  const backNow=sB===1,tumNow=sT===1,painNow=sP===1,impact=backNow||tumNow||painNow;
+  if(sAny)mult(0.8,sAny);
+  let impactSwap=false;if(impact&&pref==='jog'){pref='walk';impactSwap=true}
+  if(painNow)R.push('Pain or physical limitation logged'+when(hit(pF))+': low-impact options'+(impactSwap?' (jogging swapped for brisk walking)':'')+'.');
+  if(backNow)R.push('Back pain logged'+when(hit(bF))+': lower-load, supported options (e.g. glute bridges, bird dogs, higher-chair sit-to-stands); step-ups removed.');
+  if(tumNow)R.push('Stomach pain logged'+when(hit(tF))+': core-intensive exercises (dead bug, bird dog, planks, pelvic tilts) swapped for gentler options.');
+  if(sAny===0.5)R.push(easing('Pain',hit(r=>bF(r)||tF(r)||pF(r))));
+  // 4. Time pressure
+  if(str(r=>r.barrier==='time')===1){cap=true;R.push('Time or work pressure logged: sessions capped at 20 min and can be split into short bouts.')}
+  // 5. Mood / stress
+  const moodB=['Depressed','Stress','Mood swing','Irritability','Frustration','Tensed','Angry'];
+  const moodF=r=>r.barrier==='mood'||moodB.some(b=>r.beh.includes(b));
+  if(str(moodF)===1){fallback=true;R.push('Low mood or stress logged'+when(hit(moodF))+': session length unchanged, but every session has a 10-minute version that still counts.')}
+  // 6. Fear of injury / body image
+  const confF=r=>r.barrier==='anxiety'||r.barrier==='body';
+  if(str(confF)===1){lowLoad=true;R.push('Fear of injury or body image concerns logged'+when(hit(confF))+': starting with low-load, home-friendly options.')}
+
+  // ---- Goals shape the plan ----
+  const has=x=>g.goals.includes(x);
+  let numS=2,numL=days>=5?1:0,topUp=false,target=150,intervals=false,rotate=false;
+  if(has('strength')){if(days>=4)numS=3;rotate=true}
+  if(has('fitness')){numL=0;intervals=!low&&lvl!=='beginner'}
+  if(has('target')){numL=0;topUp=true}
+  if(has('weight')){numL=0;topUp=true;target=250}
+  if(has('move'))topUp=true;
+  const easyGoal=has('consistency');
+  if(easyGoal)fallback=true;
+
+  // Session length: your availability first, then beginner start, time/consistency cap, then symptom factor
+  let d=mins;if(lvl==='beginner')d=Math.min(d,20);if(cap||easyGoal)d=Math.min(d,20);
+  const base=d;fac=Math.max(0.5,fac);d=Math.max(10,Math.round(d*fac/5)*5);
+  if(d<base)R.unshift('Session length reduced from '+base+' min to '+d+' min for your symptoms.');
+  const w=low?(has('target')||has('weight')?15:10):(has('target')||has('weight')?20:15);
+
+  // Week layout: strength days are never consecutive; aerobic and active days fill the rest
+  const Sd=numS===3?[0,2,4]:[0,3],order=numS===3?[5,1,3,6]:[5,1,4,2,6];
+  const sl=Array(7).fill('R');Sd.forEach(i=>sl[i]='S');
+  const nA=Math.max(0,Math.min(days-numS-numL,order.length));
+  order.slice(0,nA).forEach(i=>sl[i]='A');
+  [6,2,4,1,5,3].filter(i=>sl[i]==='R').slice(0,numL).forEach(i=>sl[i]='L');
+  if(topUp){sl.map((c,i)=>c==='R'?i:-1).filter(i=>i>=0).slice(0,-1).forEach(i=>sl[i]='W')}
+
+  const GR=[];
+  if(has('move'))GR.push('Move more, sit less: easy walks added on non-training days (any activity counts), with prompts to break up sitting.');
+  if(has('target'))GR.push('Weekly target: top-up walks added on non-training days to build towards 150–300 min of aerobic activity a week, plus strength on 2 non-consecutive days.');
+  if(has('strength'))GR.push('Build strength: '+numS+' non-consecutive strength days'+(days<4?' (your available days limit this to 2)':'')+(foc==='full'?', rotating lower body, upper body and core':'')+', with a progression to follow.');
+  if(has('fitness'))GR.push('Improve fitness: more aerobic sessions and no mobility-only days'+(intervals&&nA>=2?', with one optional interval session.':(nA<2?'. Add a second aerobic day when you can.':'. Sessions stay steady for now.')));
+  if(easyGoal)GR.push('Consistency over intensity: sessions capped at 20 min at an easy-to-moderate effort, each with a 10-minute version that counts. Tick sessions off below.');
+  if(has('weight'))GR.push('Body-composition support (optional): both aerobic and strength work, with a higher aerobic target of 250 min a week (the guideline level for greater benefits), built up gradually. Weight is only one marker of health, and a dietitian can help with nutrition.');
+
+  const names={walk:'Brisk walking',cycle:'Cycling',swim:'Swimming',jog:'Jogging',dance:'Dancing',group:'Group fitness class'};
+  const baseEx={lower:['Sit-to-stand','Glute bridge','Step-up','Standing hip extension'],upper:['Wall push-up','Resistance-band row','Seated shoulder press','Resistance-band pull-apart'],core:['Pelvic tilt','Dead bug','Bird dog','Modified plank'],full:['Sit-to-stand','Resistance-band row','Wall push-up','Glute bridge','Dead bug']};
+  const FL={lower:'lower body',upper:'upper body',core:'core',full:'full body'};
+  const mkList=f=>{
+    let l=[...baseEx[f]];
+    if(tumNow){l=l.filter(x=>!/Dead bug|Bird dog|Modified plank|Pelvic tilt/.test(x));['Glute bridge','Standing hip extension','Resistance-band row'].forEach(x=>{if(l.length<3&&!l.includes(x))l.push(x)})}
+    if(backNow){l=l.map(x=>x==='Sit-to-stand'?'Sit-to-stand (higher chair)':x).filter(x=>x!=='Step-up');if(!l.includes('Glute bridge'))l.push('Glute bridge');if(!tumNow&&!l.includes('Bird dog'))l.push('Bird dog')}
+    if(l.length<2)l.push('Resistance-band row');
+    return l};
+  const load=lowLoad?'Start with bodyweight or light bands.':{beginner:'Start with bodyweight, then bands, then light weights.',intermediate:'Use bands or moderate weights.',experienced:'Use progressive weights, adding load gradually.'}[lvl];
+  const effort=low?'light effort (you can chat easily)':(easyGoal?'an easy-to-moderate effort (you can chat comfortably)':'moderate effort (you can talk but not sing)');
+  const fb=(fallback||low||cap)&&d>10?' Short on time or energy? A 10-minute version still counts.':'';
+  let aero=0,sessions=0,sIdx=0,aIdx=0;const wk=weekKey();
+  const rows=sl.map((c,i)=>{
+    let tag='rest',title='Rest',x='Full rest day. Recovery is part of the plan.',train=false;
+    if(!topUp&&c==='R'){title='Rest or easy walk';x='Rest, or a short easy walk if you feel like it.'}
+    if(c==='S'){
+      const f=(rotate&&foc==='full')?['lower','upper','core'][sIdx%3]:foc;sIdx++;
+      tag='strength';train=true;title='Strength: '+FL[f]+(low?' (lighter)':'');
+      const progTxt=has('strength')?'When all sets feel comfortable, add 1–2 reps, then move to a heavier band or weight.':load;
+      x=`${d} min (see How to tab for technique):<br>${mkList(f).map(n=>'• '+n+': '+rxText(n,lvl,low,has('strength'))).join('<br>')}<br>Rest 60–90 s between sets. ${low?'Keep the effort easy.':progTxt}${fb}`}
+    if(c==='A'){
+      tag='cardio';train=true;aero+=d;
+      let ttl='',body=`${d} min at ${effort}. ${lvl==='beginner'?'Can be split into 5–10 minute bouts.':''}`;
+      if(has('fitness')&&aIdx===0)ttl=': steady endurance';
+      if(has('fitness')&&aIdx===1){
+        if(intervals){ttl=': intervals';body=`${d} min: 5 min easy warm-up, then rounds of 1 min brisk / 2 min easy, finishing with an easy cool-down. Intervals are optional; guidelines don't favour one intensity, so choose what feels sustainable.`}
+        else ttl=': steady endurance'}
+      aIdx++;
+      title=(low&&pref!=='walk'?'Gentle ':'')+names[pref]+ttl+(impact?' (low impact)':'');
+      x=body+fb}
+    if(c==='W'){
+      tag='cardio';train=true;aero+=w;title='Active day: easy walk';
+      x=`${w} min easy walk at your own pace.${has('move')?' Break up long sitting with 2–3 minutes of movement every 30–60 minutes.':''}`}
+    if(c==='L'){title='Pilates / mobility';x='15–20 min, gentle and low impact.'}
+    if(train)sessions++;
+    const k=wk+'|'+i;
+    return `<div class="row"><div class="d">${DAYS[i]}</div><div style="flex:1"><div class="t">${title}<span class="tag ${tag}">${tag==='cardio'&&c==='W'?'active':tag}</span></div><div class="x">${x}</div></div>${train?`<input type="checkbox" data-k="${k}" ${U.done[k]?'checked':''} aria-label="Done">`:''}</div>`;
+  }).join('');
+
+  const why=R.length
+    ?`<div class="note warn"><b>How your logs changed this week's plan</b> (last 3 days${latest?', latest entry '+fd(latest.d)+' counts most':''})<ul>${R.map(r=>`<li>${r}</li>`).join('')}</ul><p style="font-size:12.5px;margin:6px 0 0">These adaptation rules are proposed by the app designer and have not been clinically validated.</p></div>`
+    :`<div class="note">${recent.length?'Your latest entries have nothing that calls for a change to exercise, so the plan is shaped by your goals and availability.':'No entries in the last 3 days, so the plan is shaped by your goals and availability. Log how you feel in the Log tab to see it adapt.'}</div>`;
+  const goalsBox=GR.length?`<div class="note"><b>How your goals shaped this plan</b><ul>${GR.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:(starter?'':'<div class="note">No goals selected, so this is a balanced plan. Pick goals in the Goals tab and the plan will change to match them.</div>');
+  const pct=Math.min(100,Math.round(aero/target*100));
+  el.innerHTML=`<div class="card"><h2>Your week</h2>${starter?'<div class="note">This is a starter plan (beginner, 3 days a week, 30 min). Choose your experience level and days available in the Goals tab to personalise it.<br><button class="ghost" id="toGoals" style="margin-top:8px">Go to Goals</button></div>':''}${goalsBox}${why}
+    <div class="note">Based on ${days} days a week and up to ${mins} min per session${lvl==='beginner'?' (beginners start at up to 20 min and build up)':''}.<br><b>Aerobic minutes in this plan: ${aero} of ${target}</b>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${target===250?'The guideline level for greater benefits is 250+ min of moderate activity a week.':'The guideline range is 150–300 min of moderate activity a week, plus strength on 2 non-consecutive days.'} ${aero<target?'Build towards it gradually; adding 5–10 minutes a week is a common approach.':''}${low?' Low-energy options also include short walks, gentle cycling, Pilates and mobility work.':''} Exercise type is chosen by you, as no one type is proven best for PCOS.</div>
+    ${rows}
+    <p id="prog" style="margin:12px 0 0"></p></div>`;
+  if(starter)$('toGoals').onclick=()=>document.querySelector('#nav button[data-t="goals"]').click();
+  const prog=()=>{const n=document.querySelectorAll('#planOut input:checked').length;$('prog').textContent=`Sessions completed this week: ${n} of ${sessions}`};
+  el.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{U.done[c.dataset.k]=c.checked;save();prog()});prog();
+}
+
+// ---------- HOW TO ----------
+const U1='Upper-body strengthening',L1='Lower-body strengthening',C1='Core strengthening and stability';
+const HOW=[
+[U1,'Wall push-up','Wall','Place hands on the wall at shoulder height. Bend your elbows to bring your chest towards the wall, then push away. Keep your body aligned.','Stand closer to the wall.','Use a lower, stable surface such as a bench.'],
+[U1,'Resistance-band row','Resistance band','Hold the band securely and pull your elbows backwards. Keep your shoulders relaxed and avoid shrugging.','Use a lighter band.','Use a stronger band or increase repetitions.'],
+[U1,'Biceps curl','Dumbbells or water bottles','Keep your elbows near your sides. Bend your elbows to lift the weights, then lower slowly without swinging.','Use lighter objects or perform one arm at a time.','Increase resistance gradually.'],
+[U1,'Seated shoulder press','Dumbbells or water bottles','Sit tall and press the weights overhead within a comfortable range. Avoid arching your lower back.','Use lighter weights or perform an unweighted arm raise.','Increase resistance or repetitions.'],
+[U1,'Resistance-band chest press','Resistance band','Secure the band safely behind you. Push your hands forwards and return slowly with control.','Use a lighter band or reduce the range.','Increase resistance gradually.'],
+[U1,'Lateral arm raise','Light dumbbells or water bottles','Raise your arms out to the sides to a comfortable height. Keep your shoulders relaxed and avoid swinging.','Perform without weights or lift one arm at a time.','Add light resistance or repetitions.'],
+[U1,'Resistance-band pull-apart','Resistance band','Hold the band in front of your chest. Move your hands apart while keeping your shoulders relaxed, then return slowly.','Use a lighter band or smaller movement.','Increase resistance or repetitions.'],
+[L1,'Sit-to-stand','Stable chair','Place your feet about hip-width apart. Lean forwards slightly, stand up and sit back down slowly.','Use a higher chair or your hands for support.','Use a lower chair or hold light weights.'],
+[L1,'Bodyweight squat','None or chair','Move your hips backwards and bend your knees as if sitting down. Keep your feet grounded and knees tracking in line with your feet.','Perform a shallow squat towards a chair.','Increase depth if comfortable or add light weights.'],
+[L1,'Glute bridge','Exercise mat','Lie on your back with knees bent. Gently tighten your abdominal muscles and lift your hips without over-arching your back.','Lift your hips only a small distance.','Add a resistance band around your thighs.'],
+[L1,'Standing calf raise','Chair or bench for support','Rise onto the balls of your feet, pause briefly, then lower your heels slowly.','Use both hands for support and reduce the height.','Perform on one leg with support if appropriate.'],
+[L1,'Step-up','Low, stable step','Place your whole foot on the step. Step up with control, then lower slowly. Use support if needed.','Use a lower step or practise supported marching.','Use a slightly higher step if comfortable.'],
+[L1,'Side-lying hip abduction','Exercise mat','Lie on your side with hips stacked. Lift your upper leg without rolling your pelvis backwards.','Reduce the lifting height.','Add a light resistance band around your thighs.'],
+[L1,'Standing hip extension','Chair or bench','Hold a stable support and move one leg backwards without leaning forwards or arching your back.','Make the movement smaller.','Add a light resistance band if suitable.'],
+[L1,'Standing hip abduction','Chair or bench','Hold a support and move one leg out to the side. Keep your toes facing forwards and your trunk upright.','Reduce the range of movement.','Add a resistance band around your thighs.'],
+[L1,'Supported reverse lunge','Chair or bench','Hold a support, step one foot backwards and bend both knees as comfortable. Return to standing with control.','Use a small step-back without lowering deeply.','Increase the range or add light weights.'],
+[C1,'Pelvic tilt','Exercise mat','Lie on your back with knees bent. Gently tilt your pelvis to flatten your lower back towards the mat, then relax. Breathe normally.','Use a smaller movement.','Combine with controlled marching.'],
+[C1,'Dead bug','Exercise mat','Lie on your back with arms raised and knees bent. Slowly lower one arm and/or leg while maintaining comfortable trunk control.','Move one limb at a time.','Move the opposite arm and leg together.'],
+[C1,'Bird dog','Exercise mat','Start on hands and knees. Extend one arm and the opposite leg while keeping your pelvis steady. Return slowly and switch sides.','Slide one foot backwards along the floor.','Hold the extended position for a few seconds.'],
+[C1,'Modified plank','Exercise mat','Support yourself on your forearms and knees. Keep your head, trunk and hips aligned while breathing normally.','Hold for a shorter time or use a wall plank.','Progress to a full plank if appropriate.'],
+[C1,'Modified side plank','Exercise mat','Lie on your side with knees bent. Support yourself on your forearm and gently lift your hips. Keep your body aligned.','Use a very small hip lift.','Increase the hold time or progress the position.'],
+[C1,'Seated abdominal brace','Stable chair','Sit upright and gently tighten your abdominal muscles as if preparing for a cough. Keep breathing and avoid holding your breath.','Practise for a few seconds at a time.','Maintain the brace while slowly moving one arm or leg.']
+];
+const RX={
+'Wall push-up':['r','8–12'],'Resistance-band row':['r','8–12'],'Biceps curl':['r','8–12'],'Seated shoulder press':['r','8–12'],'Resistance-band chest press':['r','8–12'],'Lateral arm raise':['r','8–12'],'Resistance-band pull-apart':['r','10–12'],
+'Sit-to-stand':['r','8–12'],'Bodyweight squat':['r','8–12'],'Glute bridge':['r','10–12'],'Standing calf raise':['r','12–15'],'Step-up':['rs','8–10'],'Side-lying hip abduction':['rs','10–12'],'Standing hip extension':['rs','10–12'],'Standing hip abduction':['rs','10–12'],'Supported reverse lunge':['rs','8–10'],
+'Pelvic tilt':['r','8–12'],'Dead bug':['rs','6–10'],'Bird dog':['rs','6–10'],'Modified plank':['h','10–30'],'Modified side plank':['hs','10–20'],'Seated abdominal brace':['hb','']
+};
+// General strength-training starting guide (not from the PCOS guideline): sets by level, reps by exercise
+function rxText(name,lvl,low,sg){
+  const r=RX[name.replace(/ \(.*\)/,'')];if(!r)return '';
+  const sets=low?'1–2':(sg?{beginner:'2',intermediate:'3',experienced:'3'}[lvl]:{beginner:'1–2',intermediate:'2–3',experienced:'3'}[lvl]);
+  const k=r[0];
+  if(k==='hb')return '5 holds of 5–10 s';
+  if(k==='r')return sets+' × '+r[1]+' reps';
+  if(k==='rs')return sets+' × '+r[1]+' reps each side';
+  if(k==='h')return sets+' × '+r[1]+' s hold';
+  return sets+' × '+r[1]+' s hold each side';
+}
+const FIG={"Wall push-up": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Wall push-up: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"95\" y1=\"18\" x2=\"95\" y2=\"106\"/><polyline class=\"bf\" points=\"59.2,61.2 60.1,83.2 53,104 61,104\"/><polyline class=\"b\" points=\"59.2,61.2 66,34\"/><circle class=\"h\" cx=\"68.6\" cy=\"23.4\" r=\"6\"/><polyline class=\"b\" points=\"66,34 81,34.4 95,34\"/><polyline class=\"b\" points=\"59.2,61.2 54.4,82.7 48.6,103.9 56.6,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"215\" y1=\"18\" x2=\"215\" y2=\"106\"/><polyline class=\"bf\" points=\"183.6,63.8 183.4,85.8 171,104 179,104\"/><polyline class=\"b\" points=\"183.6,63.8 195,38.2\"/><circle class=\"h\" cx=\"199.5\" cy=\"28.2\" r=\"6\"/><polyline class=\"b\" points=\"195,38.2 205.7,48.7 215,38.2\"/><polyline class=\"b\" points=\"183.6,63.8 175.1,84.1 165.7,104 173.7,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Resistance-band row": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Resistance-band row: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"101\" y1=\"34\" x2=\"83\" y2=\"34\"/><circle class=\"ar\" cx=\"101\" cy=\"34\" r=\"2.5\"/><polyline class=\"bf\" points=\"55,60 57.9,81.8 60,103.7 68,103.7\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 69.3,36.7 83,34\"/><polyline class=\"b\" points=\"55,60 54,82 52,103.9 60,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"221\" y1=\"34\" x2=\"181\" y2=\"42\"/><circle class=\"ar\" cx=\"221\" cy=\"34\" r=\"2.5\"/><polyline class=\"bf\" points=\"175,60 177.9,81.8 180,103.7 188,103.7\"/><polyline class=\"b\" points=\"175,60 175,32\"/><circle class=\"h\" cx=\"175\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"175,32 167.3,44.9 181,42\"/><polyline class=\"b\" points=\"175,60 174,82 172,103.9 180,103.9\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Biceps curl": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Biceps curl: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"55,60 57.9,81.8 60,103.7 68,103.7\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 55.1,47 56,61\"/><polyline class=\"b\" points=\"55,60 54,82 52,103.9 60,103.9\"/><rect class=\"ar\" x=\"52\" y=\"59\" width=\"8\" height=\"4\" rx=\"1\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><polyline class=\"bf\" points=\"175,60 177.9,81.8 180,103.7 188,103.7\"/><polyline class=\"b\" points=\"175,60 175,32\"/><circle class=\"h\" cx=\"175\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"175,32 171.9,46.7 182,37\"/><polyline class=\"b\" points=\"175,60 174,82 172,103.9 180,103.9\"/><rect class=\"ar\" x=\"178\" y=\"35\" width=\"8\" height=\"4\" rx=\"1\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Seated shoulder press": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Seated shoulder press: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"41\" y1=\"76\" x2=\"69\" y2=\"76\"/><line class=\"p\" x1=\"41\" y1=\"76\" x2=\"41\" y2=\"50\"/><line class=\"p\" x1=\"43\" y1=\"76\" x2=\"43\" y2=\"104\"/><line class=\"p\" x1=\"67\" y1=\"76\" x2=\"67\" y2=\"104\"/><polyline class=\"bf\" points=\"57,74 77.3,82.5 82,104 90,104\"/><polyline class=\"b\" points=\"57,74 57,46\"/><circle class=\"h\" cx=\"57\" cy=\"35\" r=\"6\"/><polyline class=\"b\" points=\"57,46 71.6,49.3 65,37\"/><polyline class=\"b\" points=\"57,74 77.5,82 77,104 85,104\"/><rect class=\"ar\" x=\"61\" y=\"35\" width=\"8\" height=\"4\" rx=\"1\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"161\" y1=\"76\" x2=\"189\" y2=\"76\"/><line class=\"p\" x1=\"161\" y1=\"76\" x2=\"161\" y2=\"50\"/><line class=\"p\" x1=\"163\" y1=\"76\" x2=\"163\" y2=\"104\"/><line class=\"p\" x1=\"187\" y1=\"76\" x2=\"187\" y2=\"104\"/><polyline class=\"bf\" points=\"177,74 197.3,82.5 202,104 210,104\"/><polyline class=\"b\" points=\"177,74 177,46\"/><circle class=\"h\" cx=\"177\" cy=\"35\" r=\"6\"/><polyline class=\"b\" points=\"177,46 177.4,31 177,17\"/><polyline class=\"b\" points=\"177,74 197.5,82 197,104 205,104\"/><rect class=\"ar\" x=\"173\" y=\"15\" width=\"8\" height=\"4\" rx=\"1\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Resistance-band chest press": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Resistance-band chest press: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"9\" y1=\"38\" x2=\"62\" y2=\"42\"/><circle class=\"ar\" cx=\"9\" cy=\"38\" r=\"2.5\"/><polyline class=\"bf\" points=\"55,60 58.9,81.6 61.9,103.4 69.9,103.4\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 48.4,45.5 62,42\"/><polyline class=\"b\" points=\"55,60 52.5,81.9 49.1,103.6 57.1,103.6\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"129\" y1=\"38\" x2=\"204\" y2=\"36\"/><circle class=\"ar\" cx=\"129\" cy=\"38\" r=\"2.5\"/><polyline class=\"bf\" points=\"175,60 178.9,81.6 181.9,103.4 189.9,103.4\"/><polyline class=\"b\" points=\"175,60 175,32\"/><circle class=\"h\" cx=\"175\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"175,32 189.8,34.4 203.7,36\"/><polyline class=\"b\" points=\"175,60 172.5,81.9 169.1,103.6 177.1,103.6\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Lateral arm raise": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Lateral arm raise: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><circle class=\"h\" cx=\"65\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"56,34 74,34\"/><polyline class=\"b\" points=\"56,34 60,60 70,60 74,34\"/><polyline class=\"b\" points=\"56,34 52,62.7\"/><polyline class=\"b\" points=\"74,34 78,62.7\"/><rect class=\"ar\" x=\"48\" y=\"60.7\" width=\"8\" height=\"4\" rx=\"1\"/><rect class=\"ar\" x=\"74\" y=\"60.7\" width=\"8\" height=\"4\" rx=\"1\"/><polyline class=\"b\" points=\"60,60 57.7,103.9 51.7,103.9\"/><polyline class=\"b\" points=\"70,60 72.3,103.9 78.3,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><circle class=\"h\" cx=\"185\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"176,34 194,34\"/><polyline class=\"b\" points=\"176,34 180,60 190,60 194,34\"/><polyline class=\"b\" points=\"176,34 147.4,39\"/><polyline class=\"b\" points=\"194,34 222.6,39\"/><rect class=\"ar\" x=\"143.4\" y=\"37\" width=\"8\" height=\"4\" rx=\"1\"/><rect class=\"ar\" x=\"218.6\" y=\"37\" width=\"8\" height=\"4\" rx=\"1\"/><polyline class=\"b\" points=\"180,60 177.7,103.9 171.7,103.9\"/><polyline class=\"b\" points=\"190,60 192.3,103.9 198.3,103.9\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Resistance-band pull-apart": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Resistance-band pull-apart: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"62\" y1=\"42\" x2=\"68\" y2=\"42\"/><circle class=\"h\" cx=\"65\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"56,34 74,34\"/><polyline class=\"b\" points=\"56,34 60,60 70,60 74,34\"/><polyline class=\"b\" points=\"56,34 54,46 62,42\"/><polyline class=\"b\" points=\"74,34 76,46 68,42\"/><polyline class=\"b\" points=\"60,60 57.7,103.9 51.7,103.9\"/><polyline class=\"b\" points=\"70,60 72.3,103.9 78.3,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"147\" y1=\"36\" x2=\"223\" y2=\"36\"/><circle class=\"h\" cx=\"185\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"176,34 194,34\"/><polyline class=\"b\" points=\"176,34 180,60 190,60 194,34\"/><polyline class=\"b\" points=\"176,34 147,36\"/><polyline class=\"b\" points=\"194,34 223,36\"/><polyline class=\"b\" points=\"180,60 177.7,103.9 171.7,103.9\"/><polyline class=\"b\" points=\"190,60 192.3,103.9 198.3,103.9\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Sit-to-stand": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Sit-to-stand: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"19\" y1=\"76\" x2=\"47\" y2=\"76\"/><line class=\"p\" x1=\"19\" y1=\"76\" x2=\"19\" y2=\"50\"/><line class=\"p\" x1=\"21\" y1=\"76\" x2=\"21\" y2=\"104\"/><line class=\"p\" x1=\"45\" y1=\"76\" x2=\"45\" y2=\"104\"/><polyline class=\"bf\" points=\"39,74 59.4,82.3 63,104 71,104\"/><polyline class=\"b\" points=\"39,74 48.6,47.7\"/><circle class=\"h\" cx=\"52.3\" cy=\"37.4\" r=\"6\"/><polyline class=\"b\" points=\"48.6,47.7 62.7,52.7 75,46\"/><polyline class=\"b\" points=\"39,74 59.5,82 59,104 67,104\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"139\" y1=\"76\" x2=\"167\" y2=\"76\"/><line class=\"p\" x1=\"139\" y1=\"76\" x2=\"139\" y2=\"50\"/><line class=\"p\" x1=\"141\" y1=\"76\" x2=\"141\" y2=\"104\"/><line class=\"p\" x1=\"165\" y1=\"76\" x2=\"165\" y2=\"104\"/><polyline class=\"bf\" points=\"177,60 179.5,81.9 181,103.8 189,103.8\"/><polyline class=\"b\" points=\"177,60 177,32\"/><circle class=\"h\" cx=\"177\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"177,32 177,47 177,61\"/><polyline class=\"b\" points=\"177,60 177.5,82 177,104 185,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Bodyweight squat": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Bodyweight squat: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"55,60 58.9,81.6 61.9,103.4 69.9,103.4\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 69.3,36.7 83,34\"/><polyline class=\"b\" points=\"55,60 55.5,82 55,104 63,104\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><polyline class=\"bf\" points=\"155,76 175.9,82.9 182,104 190,104\"/><polyline class=\"b\" points=\"155,76 169.8,52.3\"/><circle class=\"h\" cx=\"175.7\" cy=\"42.9\" r=\"6\"/><polyline class=\"b\" points=\"169.8,52.3 184.4,56 197,50\"/><polyline class=\"b\" points=\"155,76 176.2,82 175,104 183,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Glute bridge": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Glute bridge: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"65,101 80.8,85.7 93,104 101,104\"/><polyline class=\"b\" points=\"65,101 37,101\"/><circle class=\"h\" cx=\"26\" cy=\"101\" r=\"6\"/><polyline class=\"b\" points=\"37,101 52,101 66,101\"/><polyline class=\"b\" points=\"65,101 79.3,84.3 89,104 97,104\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><polyline class=\"bf\" points=\"185,82 207,82.8 213,104 221,104\"/><polyline class=\"b\" points=\"185,82 162.6,98.9\"/><circle class=\"h\" cx=\"153.9\" cy=\"105.5\" r=\"6\"/><polyline class=\"b\" points=\"162.6,98.9 177.6,98.9 191.6,98.9\"/><polyline class=\"b\" points=\"185,82 207,82.1 209,104 217,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Standing calf raise": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Standing calf raise: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"48\" x2=\"73\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"74\" x2=\"97\" y2=\"74\"/><line class=\"p\" x1=\"97\" y1=\"74\" x2=\"97\" y2=\"106\"/><polyline class=\"bf\" points=\"55,60 57.9,81.8 60,103.7 68,103.7\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 62.1,45.2 73,54\"/><polyline class=\"b\" points=\"55,60 54.5,82 53,103.9 61,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"48\" x2=\"193\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"74\" x2=\"217\" y2=\"74\"/><line class=\"p\" x1=\"217\" y1=\"74\" x2=\"217\" y2=\"106\"/><polyline class=\"bf\" points=\"175,54 177.9,75.8 180,97.7 185.6,103.4\"/><polyline class=\"b\" points=\"175,54 175,26\"/><circle class=\"h\" cx=\"175\" cy=\"15\" r=\"6\"/><polyline class=\"b\" points=\"175,26 182.1,39.2 193,48\"/><polyline class=\"b\" points=\"175,54 174.5,76 173,97.9 178.7,103.6\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Step-up": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Step-up: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><rect class=\"p\" x=\"51\" y=\"92\" width=\"40\" height=\"14\"/><polyline class=\"bf\" points=\"49,62 50.1,84 41,104 49,104\"/><polyline class=\"b\" points=\"49,62 49,34\"/><circle class=\"h\" cx=\"49\" cy=\"23\" r=\"6\"/><polyline class=\"b\" points=\"49,34 49,49 49,63\"/><polyline class=\"b\" points=\"49,62 70,68.6 65,90 73,90\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><rect class=\"p\" x=\"171\" y=\"92\" width=\"40\" height=\"14\"/><polyline class=\"bf\" points=\"187,46 194.5,66.7 177,80 185,80\"/><polyline class=\"b\" points=\"187,46 187,18\"/><circle class=\"h\" cx=\"187\" cy=\"7\" r=\"6\"/><polyline class=\"b\" points=\"187,18 187,33 187,47\"/><polyline class=\"b\" points=\"187,46 187.5,68 187,90 195,90\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Side-lying hip abduction": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Side-lying hip abduction: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"53,100 75,100 97,100 105,100\"/><polyline class=\"b\" points=\"53,100 25,100\"/><circle class=\"h\" cx=\"14\" cy=\"100\" r=\"6\"/><polyline class=\"b\" points=\"53,100 75,99.2 97,98.5 105,98.2\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><polyline class=\"bf\" points=\"173,100 195,100 217,100 225,100\"/><polyline class=\"b\" points=\"173,100 145,100\"/><circle class=\"h\" cx=\"134\" cy=\"100\" r=\"6\"/><polyline class=\"b\" points=\"173,100 191,87.4 209,74.8 215.6,70.2\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Standing hip extension": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Standing hip extension: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"48\" x2=\"73\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"74\" x2=\"97\" y2=\"74\"/><line class=\"p\" x1=\"97\" y1=\"74\" x2=\"97\" y2=\"106\"/><polyline class=\"bf\" points=\"55,60 57.9,81.8 60,103.7 68,103.7\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 62.1,45.2 73,54\"/><polyline class=\"b\" points=\"55,60 54.5,82 53,103.9 61,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"48\" x2=\"193\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"74\" x2=\"217\" y2=\"74\"/><line class=\"p\" x1=\"217\" y1=\"74\" x2=\"217\" y2=\"106\"/><polyline class=\"bf\" points=\"175,60 177.9,81.8 180,103.7 188,103.7\"/><polyline class=\"b\" points=\"175,60 175,32\"/><circle class=\"h\" cx=\"175\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"175,32 182.1,45.2 193,54\"/><polyline class=\"b\" points=\"175,60 173,81.9 158,98 165.9,96.6\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Standing hip abduction": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Standing hip abduction: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"85\" y1=\"48\" x2=\"85\" y2=\"106\"/><circle class=\"h\" cx=\"65\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"56,34 74,34\"/><polyline class=\"b\" points=\"56,34 60,60 70,60 74,34\"/><polyline class=\"b\" points=\"56,34 54,48 53,62\"/><polyline class=\"b\" points=\"74,34 82,45 85,53\"/><polyline class=\"b\" points=\"60,60 57.7,103.9 51.7,103.9\"/><polyline class=\"b\" points=\"70,60 72.3,103.9 78.3,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"205\" y1=\"48\" x2=\"205\" y2=\"106\"/><circle class=\"h\" cx=\"185\" cy=\"22\" r=\"6\"/><polyline class=\"b\" points=\"176,34 194,34\"/><polyline class=\"b\" points=\"176,34 180,60 190,60 194,34\"/><polyline class=\"b\" points=\"176,34 174,48 173,62\"/><polyline class=\"b\" points=\"194,34 202,45 205,53\"/><polyline class=\"b\" points=\"180,60 159.3,98.8 153.3,98.8\"/><polyline class=\"b\" points=\"190,60 192.3,103.9 198.3,103.9\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Supported reverse lunge": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Supported reverse lunge: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"48\" x2=\"73\" y2=\"106\"/><line class=\"p\" x1=\"73\" y1=\"74\" x2=\"97\" y2=\"74\"/><line class=\"p\" x1=\"97\" y1=\"74\" x2=\"97\" y2=\"106\"/><polyline class=\"bf\" points=\"55,60 57.9,81.8 60,103.7 68,103.7\"/><polyline class=\"b\" points=\"55,60 55,32\"/><circle class=\"h\" cx=\"55\" cy=\"21\" r=\"6\"/><polyline class=\"b\" points=\"55,32 62.1,45.2 73,54\"/><polyline class=\"b\" points=\"55,60 54.5,82 53,103.9 61,103.9\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"48\" x2=\"193\" y2=\"106\"/><line class=\"p\" x1=\"193\" y1=\"74\" x2=\"217\" y2=\"74\"/><line class=\"p\" x1=\"217\" y1=\"74\" x2=\"217\" y2=\"106\"/><polyline class=\"bf\" points=\"167,70 166.2,92 145,98 150.7,103.7\"/><polyline class=\"b\" points=\"167,70 167,42\"/><circle class=\"h\" cx=\"167\" cy=\"31\" r=\"6\"/><polyline class=\"b\" points=\"167,42 179.5,50.3 193,54\"/><polyline class=\"b\" points=\"167,70 185.2,82.4 181,104 189,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Pelvic tilt": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Pelvic tilt: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"63,101 78.8,85.7 91,104 99,104\"/><polyline class=\"b\" points=\"63,101 35,101\"/><circle class=\"h\" cx=\"24\" cy=\"101\" r=\"6\"/><polyline class=\"b\" points=\"35,101 50,101 64,101\"/><polyline class=\"b\" points=\"63,101 77.3,84.3 87,104 95,104\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"ar\" x1=\"173\" y1=\"88\" x2=\"173\" y2=\"98\"/><polygon class=\"ar\" points=\"173,98 170.6,93.6 175.4,93.6\"/><polyline class=\"bf\" points=\"183,102 198.2,86.1 211,104 219,104\"/><polyline class=\"b\" points=\"183,102 155,101\"/><circle class=\"h\" cx=\"144\" cy=\"100.6\" r=\"6\"/><polyline class=\"b\" points=\"155,101 170,101 184,101\"/><polyline class=\"b\" points=\"183,102 196.5,84.7 207,104 215,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Dead bug": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Dead bug: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><polyline class=\"bf\" points=\"39,101 39,86 39,72\"/><polyline class=\"bf\" points=\"67,101 67,79 89,79 89,71\"/><polyline class=\"b\" points=\"67,101 39,101\"/><circle class=\"h\" cx=\"28\" cy=\"101\" r=\"6\"/><polyline class=\"b\" points=\"39,101 39,86 39,72\"/><polyline class=\"b\" points=\"67,101 67,79 89,79 89,71\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><polyline class=\"bf\" points=\"159,101 144,101 130,101\"/><polyline class=\"bf\" points=\"187,101 187,79 209,79 209,71\"/><polyline class=\"b\" points=\"187,101 159,101\"/><circle class=\"h\" cx=\"148\" cy=\"101\" r=\"6\"/><polyline class=\"b\" points=\"159,101 159,86 159,72\"/><polyline class=\"b\" points=\"187,101 208.7,97.2 230.3,93.4 238.2,92\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Bird dog": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Bird dog: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"98\" x2=\"123\" y2=\"98\"/><polyline class=\"bf\" points=\"82.2,67.2 82.2,82.2 82.2,96.2\"/><polyline class=\"bf\" points=\"55,74 55,96 33,96 25,96\"/><polyline class=\"b\" points=\"55,74 82.2,67.2\"/><circle class=\"h\" cx=\"93\" cy=\"65.3\" r=\"6\"/><polyline class=\"b\" points=\"82.2,67.2 82.2,82.2 82.2,96.2\"/><polyline class=\"b\" points=\"55,74 55,96 33,96 25,96\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"98\" x2=\"243\" y2=\"98\"/><polyline class=\"bf\" points=\"202.2,67.2 217.2,67.2 231.2,67.2\"/><polyline class=\"bf\" points=\"175,74 175,96 153,96 145,96\"/><polyline class=\"b\" points=\"175,74 202.2,67.2\"/><circle class=\"h\" cx=\"213\" cy=\"65.3\" r=\"6\"/><polyline class=\"b\" points=\"202.2,67.2 202.2,82.2 202.2,96.2\"/><polyline class=\"b\" points=\"175,74 153.1,72.1 131.2,70.2 123.2,69.5\"/><text x=\"124\" y=\"9\">Finish</text></svg>", "Modified plank": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Modified plank: hold positions\"><line class=\"fl\" x1=\"7\" y1=\"102\" x2=\"123\" y2=\"102\"/><polyline class=\"b\" points=\"56.2,94.3 83.2,87.1\"/><circle class=\"h\" cx=\"93.9\" cy=\"84.2\" r=\"6\"/><polyline class=\"b\" points=\"83.2,87.1 83.2,102.1 97.2,102.1\"/><polyline class=\"b\" points=\"56.2,94.3 34.9,100 12.9,100 4.9,100\"/><text x=\"4\" y=\"9\">Hold</text></svg>", "Modified side plank": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Modified side plank: hold positions\"><line class=\"fl\" x1=\"7\" y1=\"103\" x2=\"123\" y2=\"103\"/><polyline class=\"b\" points=\"63,94 36,86.5\"/><circle class=\"h\" cx=\"25.4\" cy=\"83.5\" r=\"6\"/><polyline class=\"b\" points=\"36,86.5 36,101.5 41.5,100.5\"/><polyline class=\"b\" points=\"63,94 84.1,100.1 88.7,103.2 95.2,107.8\"/><text x=\"4\" y=\"9\">Hold</text></svg>", "Seated abdominal brace": "<svg viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"Seated abdominal brace: start and finish positions\"><line class=\"fl\" x1=\"7\" y1=\"106\" x2=\"123\" y2=\"106\"/><line class=\"p\" x1=\"41\" y1=\"76\" x2=\"69\" y2=\"76\"/><line class=\"p\" x1=\"41\" y1=\"76\" x2=\"41\" y2=\"50\"/><line class=\"p\" x1=\"43\" y1=\"76\" x2=\"43\" y2=\"104\"/><line class=\"p\" x1=\"67\" y1=\"76\" x2=\"67\" y2=\"104\"/><polyline class=\"bf\" points=\"57,74 77.3,82.5 82,104 90,104\"/><polyline class=\"b\" points=\"57,74 60.9,46.3\"/><circle class=\"h\" cx=\"62.8\" cy=\"35.4\" r=\"6\"/><polyline class=\"b\" points=\"60.9,46.3 74.5,52.7 65,63\"/><polyline class=\"b\" points=\"57,74 77.5,82 77,104 85,104\"/><text x=\"4\" y=\"9\">Start</text><line class=\"fl\" x1=\"127\" y1=\"106\" x2=\"243\" y2=\"106\"/><line class=\"p\" x1=\"161\" y1=\"76\" x2=\"189\" y2=\"76\"/><line class=\"p\" x1=\"161\" y1=\"76\" x2=\"161\" y2=\"50\"/><line class=\"p\" x1=\"163\" y1=\"76\" x2=\"163\" y2=\"104\"/><line class=\"p\" x1=\"187\" y1=\"76\" x2=\"187\" y2=\"104\"/><line class=\"ar\" x1=\"205\" y1=\"62\" x2=\"187\" y2=\"62\"/><polygon class=\"ar\" points=\"187,62 191.4,59.6 191.4,64.4\"/><polyline class=\"bf\" points=\"177,74 197.3,82.5 202,104 210,104\"/><polyline class=\"b\" points=\"177,74 177,46\"/><circle class=\"h\" cx=\"177\" cy=\"35\" r=\"6\"/><polyline class=\"b\" points=\"177,46 191.2,50.7 183,62\"/><polyline class=\"b\" points=\"177,74 197.5,82 197,104 205,104\"/><text x=\"124\" y=\"9\">Finish</text></svg>"};
+const PHOTOS={}; // exercise name -> image (embedded as a data URI), added when photos are supplied
+function renderHow(){
+  let n=0,cur='';
+  let h='<div class="note">General technique cues, not medical advice. The figures are simple illustrative diagrams of the start and finish positions, not photos. Stop if something causes sharp pain and consider seeing a physiotherapist.</div>'+
+  '<div class="card"><h2>Sets and reps: a starting guide</h2><p>Use this as a starting point and adjust with a physiotherapist. It is general strength-training practice, not taken from the PCOS guideline.</p><ul><li><b>Beginner:</b> 1–2 sets, bodyweight or light bands.</li><li><b>Intermediate:</b> 2–3 sets.</li><li><b>Experienced:</b> 3 sets, adding load gradually.</li><li><b>Build strength goal:</b> 2 sets for beginners, 3 sets for everyone else.</li><li><b>Low energy or period days:</b> 1–2 sets at an easy effort.</li></ul><p>Rest 60–90 seconds between sets. Lower slowly (about 3 seconds) and stop each set with 2–3 reps left in reserve. When all sets feel comfortable, add 1–2 reps, then move to a heavier band or weight. Leave at least one day between strength sessions.</p></div>';
+  HOW.forEach(([grp,name,eq,cue,easy,prog])=>{
+    if(grp!==cur){cur=grp;h+=`<h3>${grp}</h3>`}
+    n++;
+    const A=rxText(name,'beginner'),B=rxText(name,'intermediate'),C=rxText(name,'experienced');
+    const rx=A===C?A:`Beginner ${A} · Intermediate ${B} · Experienced ${C}`;
+    const pic=PHOTOS[name]?`<img src="${PHOTOS[name]}" alt="${name}" style="max-width:100%;border-radius:8px;margin:10px 0">`:(FIG[name]?`<div class="fig">${FIG[name]}</div>`:'<div class="vis">Photo coming soon</div>');
+    h+=`<details><summary>${n}. ${name}</summary><p><b>Equipment:</b> ${eq}</p>${pic}<p><b>Suggested sets and reps:</b> ${rx}</p><p><b>Key instructions and technique cues:</b> ${cue}</p><p><b>Easier option:</b> ${easy}</p><p><b>Progression:</b> ${prog}</p></details>`;
+  });
+  $('howOut').innerHTML=h;
+}
+</script>
+</body>
+</html>
